@@ -1,0 +1,17 @@
+{
+  "name": "learningisfun",
+  "private": true,
+  "description": "Learning is Fun portal for learningisfun.net — front door to a set of educational games.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "npm run build && npm run check",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "types": "wrangler types"
+  },
+  "devDependencies": {
+    "wrangler": "^4.54.0"
+  }
+}

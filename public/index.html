@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ff8a5c" />
+    <meta
+      name="description"
+      content="學習好好玩 Learning is Fun — 香港小學生同家長的彩色學習遊戲入口。whereami、dog、cat、bird、3dspelling。"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Learning is Fun" />
+    <title>學習好好玩 · Learning is Fun</title>
+    <link rel="canonical" href="https://learningisfun.net/" />
+    <meta property="og:url" content="https://learningisfun.net/" />
+    <meta property="og:title" content="學習好好玩 · Learning is Fun" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      (() => {
+        const stored = localStorage.getItem("learningisfun-theme");
+        const theme =
+          stored === "light" || stored === "dark"
+            ? stored
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#games">跳到遊戲列表</a>
+
+    <div class="sky" aria-hidden="true">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+      <span class="blob blob-c"></span>
+      <span class="floaty floaty-1">🌍</span>
+      <span class="floaty floaty-2">🐶</span>
+      <span class="floaty floaty-3">🐱</span>
+      <span class="floaty floaty-4">🐦</span>
+      <span class="floaty floaty-5">🥚</span>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">🌈</span>
+        <span class="brand-text">
+          <strong>學習好好玩</strong>
+          <small>Learning is Fun</small>
+        </span>
+      </a>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="theme-toggle"
+        aria-label="切換淺色或深色主題"
+        title="切換主題"
+      >
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀️</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">🌙</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">learningisfun.net · 香港小學學習遊戲</p>
+        <h1>
+          一齊玩，
+          <span>一齊學！</span>
+        </h1>
+        <p class="hero-lead">
+          揀一個彩色小遊戲，睇相、估答案、拼英文字。適合小學生自己玩，亦適合家長陪住一齊挑戰。
+        </p>
+        <div class="hero-pills" aria-label="網站特點">
+          <span>📱 手機都玩得</span>
+          <span>🎯 每日挑戰</span>
+          <span>🆓 免費即玩</span>
+        </div>
+        <a class="hero-cta" href="#games">揀遊戲開始玩</a>
+      </section>
+
+      <section class="games" id="games" aria-labelledby="games-title">
+        <div class="section-head">
+          <h2 id="games-title">今日想玩邊個？</h2>
+          <p>每個遊戲都會打開 learningisfun.net 入面的遊戲路徑。</p>
+        </div>
+
+        <div class="game-grid">
+          <a
+            class="game-card game-whereami"
+            href="https://learningisfun.net/whereami"
+          >
+            <span class="game-art" aria-hidden="true">🌍</span>
+            <span class="game-copy">
+              <span class="game-kicker">環遊世界</span>
+              <strong class="game-title">我喺邊度？</strong>
+              <span class="game-en">whereami</span>
+              <span class="game-desc"
+                >睇街頭實景，估下自己喺邊個國家。觀察路牌、建築同街景，一齊周圍去！</span
+              >
+              <span class="game-play">開始玩 <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+
+          <a
+            class="game-card game-dog"
+            href="https://learningisfun.net/dog"
+          >
+            <span class="game-art" aria-hidden="true">🐶</span>
+            <span class="game-copy">
+              <span class="game-kicker">動物朋友</span>
+              <strong class="game-title">猜狗狗</strong>
+              <span class="game-en">dog</span>
+              <span class="game-desc"
+                >睇狗狗相，估係邊種狗、邊個品種。今日挑戰，同朋友比吓邊個眼力好！</span
+              >
+              <span class="game-play">開始玩 <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+
+          <a
+            class="game-card game-cat"
+            href="https://learningisfun.net/cat"
+          >
+            <span class="game-art" aria-hidden="true">🐱</span>
+            <span class="game-copy">
+              <span class="game-kicker">動物朋友</span>
+              <strong class="game-title">猜貓貓</strong>
+              <span class="game-en">cat</span>
+              <span class="game-desc"
+                >睇貓貓相，估係邊種貓、邊個品種。可愛又考眼力，啱晒鍾意貓貓的小朋友。</span
+              >
+              <span class="game-play">開始玩 <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+
+          <a
+            class="game-card game-bird"
+            href="https://learningisfun.net/bird"
+          >
+            <span class="game-art" aria-hidden="true">🐦</span>
+            <span class="game-copy">
+              <span class="game-kicker">香港雀鳥</span>
+              <strong class="game-title">猜雀仔</strong>
+              <span class="game-en">bird</span>
+              <span class="game-desc"
+                >睇雀仔相，估係邊種雀。有啲仲可以聽叫聲，認識香港常見雀鳥同候鳥。</span
+              >
+              <span class="game-play">開始玩 <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+
+          <a
+            class="game-card game-spelling"
+            href="https://learningisfun.net/3dspelling"
+          >
+            <span class="game-art" aria-hidden="true">🐣</span>
+            <span class="game-copy">
+              <span class="game-kicker">英文生字</span>
+              <strong class="game-title">3D 拼字寵物</strong>
+              <span class="game-en">3dspelling</span>
+              <span class="game-desc"
+                >孵一隻可愛寵物，揀小一至小六，每日拼 10
+                個英文字，照顧你的小伙伴！</span
+              >
+              <span class="game-play">開始玩 <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>學習好好玩 · Learning is Fun</p>
+      <p>learningisfun.net</p>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

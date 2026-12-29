@@ -1,0 +1,17 @@
+{
+  "name": "學習好好玩 · Learning is Fun",
+  "short_name": "Learning is Fun",
+  "lang": "zh-HK",
+  "id": "https://learningisfun.net/",
+  "start_url": "https://learningisfun.net/",
+  "display": "standalone",
+  "background_color": "#fff6e8",
+  "theme_color": "#ff8a5c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
