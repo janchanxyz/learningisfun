@@ -14,6 +14,7 @@
     { "binding": "GAME_DOG", "service": "dog" },
     { "binding": "GAME_CAT", "service": "cat" },
     { "binding": "GAME_BIRD", "service": "bird" },
+    { "binding": "GAME_FISH", "service": "fish" },
     { "binding": "GAME_3DSPELLING", "service": "3dspelling" }
   ],
   "assets": {
@@ -30,6 +31,8 @@
       "/cat/*",
       "/bird",
       "/bird/*",
+      "/fish",
+      "/fish/*",
       "/3dspelling",
       "/3dspelling/*"
     ]

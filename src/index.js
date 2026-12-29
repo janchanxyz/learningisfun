@@ -2,7 +2,7 @@
  * Portal router + reverse proxy for learningisfun.
  *
  * `/` and the portal's own static files are served from assets.
- * /whereami, /dog, /cat, /bird and /3dspelling are reverse-proxied to the
+ * /whereami, /dog, /cat, /bird, /fish and /3dspelling are reverse-proxied to the
  * existing game Workers. The path prefix is stripped before forwarding, and
  * root-absolute URLs in HTML, CSS, JS, JSON and redirects are rewritten so
  * assets and /api calls stay under the game prefix.
@@ -15,6 +15,7 @@ const GAMES = {
   dog: { slug: "dog", origin: "https://dog.chanplanet.workers.dev", binding: "GAME_DOG" },
   cat: { slug: "cat", origin: "https://cat.chanplanet.workers.dev", binding: "GAME_CAT" },
   bird: { slug: "bird", origin: "https://bird.chanplanet.workers.dev", binding: "GAME_BIRD" },
+  fish: { slug: "fish", origin: "https://fish.chanplanet.workers.dev", binding: "GAME_FISH" },
   "3dspelling": { slug: "3dspelling", origin: "https://3dspelling.chanplanet.workers.dev", binding: "GAME_3DSPELLING" },
 };
 

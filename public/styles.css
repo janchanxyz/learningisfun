@@ -442,6 +442,12 @@ main {
   color: #1f6b3a;
 }
 
+.game-fish .game-art,
+.game-fish .game-play {
+  background: #d4f1f4;
+  color: #0e6170;
+}
+
 .game-spelling .game-art,
 .game-spelling .game-play {
   background: #e4dcff;
@@ -470,6 +476,12 @@ main {
 [data-theme="dark"] .game-bird .game-play {
   background: #1f5534;
   color: #d8f5d8;
+}
+
+[data-theme="dark"] .game-fish .game-art,
+[data-theme="dark"] .game-fish .game-play {
+  background: #154e57;
+  color: #d4f1f4;
 }
 
 [data-theme="dark"] .game-spelling .game-art,
@@ -526,16 +538,6 @@ main {
     gap: 18px;
   }
 
-  .game-spelling {
-    grid-column: 1 / -1;
-    grid-template-columns: 120px 1fr;
-  }
-
-  .game-spelling .game-art {
-    width: 120px;
-    height: 120px;
-    font-size: 3.4rem;
-  }
 }
 
 @media (min-width: 1040px) {
