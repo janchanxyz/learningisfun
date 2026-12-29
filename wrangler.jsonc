@@ -9,6 +9,13 @@
     { "pattern": "www.learningisfun.net", "custom_domain": true }
   ],
   "preview_urls": true,
+  "services": [
+    { "binding": "GAME_WHEREAMI", "service": "whereami" },
+    { "binding": "GAME_DOG", "service": "dog" },
+    { "binding": "GAME_CAT", "service": "cat" },
+    { "binding": "GAME_BIRD", "service": "bird" },
+    { "binding": "GAME_3DSPELLING", "service": "3dspelling" }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

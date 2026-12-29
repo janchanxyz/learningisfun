@@ -11,11 +11,11 @@
  */
 
 const GAMES = {
-  whereami: { slug: "whereami", origin: "https://whereami.chanplanet.workers.dev" },
-  dog: { slug: "dog", origin: "https://dog.chanplanet.workers.dev" },
-  cat: { slug: "cat", origin: "https://cat.chanplanet.workers.dev" },
-  bird: { slug: "bird", origin: "https://bird.chanplanet.workers.dev" },
-  "3dspelling": { slug: "3dspelling", origin: "https://3dspelling.chanplanet.workers.dev" },
+  whereami: { slug: "whereami", origin: "https://whereami.chanplanet.workers.dev", binding: "GAME_WHEREAMI" },
+  dog: { slug: "dog", origin: "https://dog.chanplanet.workers.dev", binding: "GAME_DOG" },
+  cat: { slug: "cat", origin: "https://cat.chanplanet.workers.dev", binding: "GAME_CAT" },
+  bird: { slug: "bird", origin: "https://bird.chanplanet.workers.dev", binding: "GAME_BIRD" },
+  "3dspelling": { slug: "3dspelling", origin: "https://3dspelling.chanplanet.workers.dev", binding: "GAME_3DSPELLING" },
 };
 
 const PUBLIC_ORIGIN = "https://learningisfun.net";
@@ -104,7 +104,7 @@ function rewriteLocation(value, game, requestUrl) {
   return value;
 }
 
-async function proxyGame(request, game) {
+async function proxyGame(request, game, env) {
   const url = new URL(request.url);
   const p = "/" + game.slug;
   const rest = url.pathname.slice(p.length) || "/";
@@ -124,7 +124,13 @@ async function proxyGame(request, game) {
   };
   if (request.method !== "GET" && request.method !== "HEAD") init.body = request.body;
 
-  const upstream = await fetch(target.toString(), init);
+  // Prefer a service binding: Worker-to-Worker fetches between workers.dev
+  // hostnames on the same account return 404, so the workers.dev copy of the
+  // portal needs the binding. Fall back to public fetch if it is missing.
+  const svc = env && game.binding ? env[game.binding] : null;
+  const upstream = svc
+    ? await svc.fetch(new Request(target.toString(), init))
+    : await fetch(target.toString(), init);
   const respHeaders = new Headers(upstream.headers);
   respHeaders.delete("content-encoding");
   respHeaders.delete("content-length");
@@ -158,7 +164,7 @@ export default {
     const url = new URL(request.url);
     const game = matchGame(url.pathname);
     if (game) {
-      return proxyGame(request, game);
+      return proxyGame(request, game, env);
     }
     return env.ASSETS.fetch(request);
   },
